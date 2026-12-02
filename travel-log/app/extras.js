@@ -176,6 +176,7 @@
     U.findPlaces(q).then(function (list) {
       if (seq !== searchSeq) return;
       var box = document.getElementById("splaces"); if (!box) return;
+      if (list && list.turned && !typed) { typed = q; q = list.turned; }   // v131: the place search turned the words around
       var nq = norm(q), regs = [];
       if (P && P.REGIONS && nq.length >= 3) Object.keys(P.REGIONS).forEach(function (c) { var R = P.REGIONS[c]; Object.keys(R.names).forEach(function (a) { if (regs.length < 3 && norm(R.names[a]).indexOf(nq) === 0) regs.push({ kind: "region", area: c + "." + a, name: R.names[a], sub: R.label.charAt(0) + R.label.slice(1).toLowerCase() + " · " + R.country }); }); });
       // the USA is stamped state by state, so the country search list leaves it out; it still gets its own page

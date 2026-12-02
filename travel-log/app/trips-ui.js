@@ -328,7 +328,16 @@
       .slice(0, max || 8).map(function (x) { return sightPoint(d, x.r); });
   }
   function kidOn() { try { return !!(window.FS_KIDLOCK && window.FS_KIDLOCK.on()); } catch (e) { return false; } }
+  // v131: nothing found for "Christkindlmarkt Munich"? Try once with the last word first (Munich Christkindlmarkt). list.turned says so.
   function findPlaces(q) {
+    return findPlacesOnce(q).then(function (list) {
+      var ws = String(q || "").trim().split(/\s+/);
+      if ((list && list.length) || ws.length < 2 || ws.length > 4 || /,/.test(q)) return list;
+      var t = ws.slice(-1).concat(ws.slice(0, -1)).join(" ");
+      return findPlacesOnce(t).then(function (l2) { if (l2 && l2.length) { l2.turned = t; return l2; } return list; });
+    });
+  }
+  function findPlacesOnce(q) {
     var c = kidOn() ? null : catQuery(q);
     if (!c) return findPlacesPlain(q);
     return Promise.all([findPlacesPlain(c.town), loadDrinks().catch(function () { return null; }), loadPlaces()]).then(function (r) {
@@ -947,7 +956,13 @@
       if (!places) { results.innerHTML = '<p class="small muted">Loading places…</p>'; loadPlaces().then(function (x) { places = x; search.dispatchEvent(new Event("input")); }).catch(function () { showResults(results, [], function () { addPoint({ name: q, kind: "place" }); }, q); }); return; }
       if (!townsReady(q)) ensureTowns(q).then(function (got) { if (got && search.value.trim() === q) search.dispatchEvent(new Event("input")); });
       if (!DATA.airports && (/^[a-z]{3}$/i.test(q) || /airport/i.test(q))) loadAirports().then(function () { if (search.value.trim() === q) search.dispatchEvent(new Event("input")); }).catch(function () {});   // v100
-      showResults(results, searchPlaces(q, places, d.route.length > 1 ? d.route[d.route.length - 1].country : null), function (p) { addPoint(p || { name: q, kind: "place" }); if (!p) A_.toast("Added. Tap 📍 to put it on the map, or type the real miles."); }, q);
+      var nearC = d.route.length > 1 ? d.route[d.route.length - 1].country : null, found = searchPlaces(q, places, nearC), ws = q.split(/\s+/);
+      if (!found.length && ws.length >= 2 && ws.length <= 4 && !/,/.test(q)) {   // v131: "Christkindlmarkt Munich" -> Munich Christkindlmarkt
+        var tq = ws.slice(-1).concat(ws.slice(0, -1)).join(" ");
+        if (!townsReady(tq)) ensureTowns(tq).then(function (got) { if (got && search.value.trim() === q) search.dispatchEvent(new Event("input")); });
+        found = searchPlaces(tq, places, nearC);
+      }
+      showResults(results, found, function (p) { addPoint(p || { name: q, kind: "place" }); if (!p) A_.toast("Added. Tap 📍 to put it on the map, or type the real miles."); }, q);
     }
     search.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (typeT) { clearTimeout(typeT); runSearch(); } var b = $("[data-pick]", results); if (b) b.click(); } });
     $("#addstopbig").onclick = function () { replaceAt = null; renderRoute(); focusSearch(); };
