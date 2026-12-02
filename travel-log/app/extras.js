@@ -171,7 +171,7 @@
     r.stamps.sort(function (x, y) { return x.name < y.name ? -1 : 1; });
   }
   // v110: places from the place search (states, countries, provinces, parks, towns, sights, airports), each to its own page
-  function placesFor(q, seq) {
+  function placesFor(q, seq, typed) {   // v129: typed = what was really typed, when q is that with its words turned around
     var U = window.FS_UI, P = window.WK_PASSPORT; if (!U || !U.findPlaces) return;
     U.findPlaces(q).then(function (list) {
       if (seq !== searchSeq) return;
@@ -198,10 +198,13 @@
       list = list.filter(function (r) { return !(r.kind === "park" && /^In /.test(r.sub || "") && sightNames[norm(r.name)]); });
       list.catQuery = cq0;
       var all = regs.concat(spots.filter(byName), list || [], spots.filter(function (x) { return !byName(x); }));   // a Parks-tab stamp found only by its town goes last
+      // v129: "Christkindlmarkt Munich" finds "Munich Christkindlmarkt": nothing found -> try once with the last word first
+      var ws = String(q).trim().split(/\s+/);
+      if (!all.length && !typed && ws.length >= 2 && ws.length <= 4) return placesFor(ws.slice(-1).concat(ws.slice(0, -1)).join(" "), seq, q);
       if (!all.length) { box.innerHTML = box.previousElementSibling && box.previousElementSibling.classList.contains("nolog") ? '<p class="muted small">No places called that either. Check the spelling or try fewer letters.</p>' : ""; return; }   // v123: this empty state was stuck inside a comment
       var ic = function (r) { if (r.kind === "spot") return r.spot.extra === "airport" ? "✈️" : SPOT_IC[r.spot.cat] || "📍"; return r.kind === "area" ? (/^state:/.test(r.area) ? "🇺🇸" : "🌍") : r.kind === "region" ? "🗺️" : r.kind === "park" ? "🏞️" : r.kind === "sight" ? (r.type === "airport" ? "✈️" : "📍") : /·/.test(r.sub || "") && /^[A-Z]{3} · /.test(r.sub || "") ? "✈️" : "🏘️"; };
       var cq = list && list.catQuery, cqNote = cq && !cq.found ? '<p class="muted small catnote">No ' + esc(cq.label) + ' near ' + esc(cq.town) + ' in our list yet. Been to one? Add it to a trip with “Use as our own place”.</p>' : "";
-      box.innerHTML = '<h2>Places</h2>' + cqNote + '<ul class="sresl splaces">' + all.slice(0, 18).map(function (r) {
+      box.innerHTML = '<h2>Places</h2>' + (typed ? '<p class="muted small">Showing places for “' + esc(q) + '”</p>' : "") + cqNote + '<ul class="sresl splaces">' + all.slice(0, 18).map(function (r) {
         return '<li><a href="' + esc(r.kind === "spot" ? spotHref(r.spot) : placeHref(r)) + '" data-pkind="' + esc(r.kind) + '"><span aria-hidden="true">' + ic(r) + '</span> <b>' + esc(r.name) + '</b>' + (r.sub ? ' <span class="muted small">' + esc(r.sub) + '</span>' : "") + '</a></li>'; }).join("") + '</ul>';
       box.removeAttribute("aria-busy");
     }).catch(function () { var box = document.getElementById("splaces"); if (box && seq === searchSeq) { box.removeAttribute("aria-busy"); box.innerHTML = '<p class="muted small">Couldn\'t look up places just now. Check your connection and try again.</p>'; } });
