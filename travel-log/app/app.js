@@ -7,7 +7,7 @@
   // Swap in the Amazon link once the paperback is live. Until then the link shows a "coming soon" note.
   var BOOK_URL = null;
   // Shown at the bottom of Settings (Back up page). Keep in step with CACHE in sw.js ("mltl-v66" -> "v66").
-  var VERSION = "v126";
+  var VERSION = "v127";
 
   // ---------- storage ----------
   // Each family log on this phone is its own database; "mltl" is the original one (see the logs list in sync-core.js).
@@ -196,6 +196,7 @@
     document.body.classList.remove("kidview"); document.body.classList.remove("bookpdf");
     document.body.classList.remove("followview");
     if (h[0] === "follow" && window.FS_FOLLOW) return window.FS_FOLLOW.view(h[1] || "");
+    if (h[0] === "friends" && window.FS_FRIENDS) return window.FS_FRIENDS.view();
     if (h[0] === "where" && window.FS_WHERE) return window.FS_WHERE.view(h[1] || "");
     if (h[0] === "highlights" && window.FS_HL) { window.FS_HL.view(); main.insertAdjacentHTML("beforeend", homeTabs("highlights")); return; }
     // v63: feature pages (recap, rewards & certificates, road-trip games, kid journal) register here: f(h) -> true if it drew the page
@@ -680,7 +681,7 @@
     var filt = drafts.length || review ? '<div class="chips tripfilter" role="group" aria-label="Show"><a class="chip" href="' + base + '" aria-pressed="' + !review + '">All (' + all.length + ')</a>' +
       '<a class="chip" href="' + base + '/review" aria-pressed="' + !!review + '">To review (' + drafts.length + ')</a></div>' : "";
     main.innerHTML = shell(k, "trips", '<div class="actions"><a class="btn btn-beacon" href="#/p/' + esc(k.id) + '/trips/new">+ Add a trip</a>' +
-      (state.kids.length > 1 ? '<a class="btn btn-ghost" href="#/together/' + esc(k.id) + '">🤝 Trips together</a>' : "") + '</div>' + filt +
+      (state.kids.length > 1 ? '<a class="btn btn-ghost" href="#/together/' + esc(k.id) + '">🤝 Trips together</a>' : "") + (window.FS_FRIENDS ? '<a class="btn btn-ghost" href="#/friends">🔗 Share with friends</a>' : "") + '</div>' + filt +
       (review && !drafts.length ? '<div class="panel"><h3>All reviewed 🎉</h3><p class="muted">Every trip from your photos has been checked. <a class="tapline" href="' + base + '">See all trips</a></p></div>' : "") +
       (list.length ? '<div class="trips" id="ptrips">' + list.slice(0, window.FS_REDRAW ? list.length : 24).map(function (t) { return tripCard(t, k); }).join("") + '</div>'
                    : review ? "" : '<div class="panel"><h3>No trips yet</h3><p class="muted">A weekend at Grandma\'s counts just as much as a plane to the other side of the world. Add the first one!</p>' +

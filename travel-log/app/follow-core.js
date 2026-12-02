@@ -31,13 +31,16 @@
     var keep = {}; ids.forEach(function (id) { keep[id] = 1; });
     var ps = (people || []).filter(function (p) { return keep[p.id] && !M.isFollower(p); });
     keep = {}; ps.forEach(function (p) { keep[p.id] = 1; });
-    var ts = (trips || []).filter(function (t) { return (t.kidIds || []).some(function (id) { return keep[id]; }); })
+    // v127 friend links: only the trips picked (o.tripIds), first names only, memories and passport stamps only if asked
+    var tk = null; if (o.tripIds) { tk = {}; o.tripIds.forEach(function (id) { tk[id] = 1; }); }
+    var ts = (trips || []).filter(function (t) { return (!tk || tk[t.id]) && (t.kidIds || []).some(function (id) { return keep[id]; }); })
       .sort(function (a, b) { return (day(b.date) || "0") < (day(a.date) || "0") ? -1 : (day(b.date) || "0") > (day(a.date) || "0") ? 1 : 0; }).slice(0, MAX_TRIPS)
       .map(function (t) {
         var mo = {}; Object.keys(t.moments || {}).forEach(function (k) { if (keep[k] && t.moments[k]) mo[k] = t.moments[k]; });
         var last = t.route && t.route.length ? t.route[t.route.length - 1] : null;
+        var mem = o.memories === false ? false : true;
         return { id: t.id, place: t.place || "", title: t.title || "", date: day(t.date) || null, to: (last && last.name) || t.place || "",
-                 memory: t.memory || "", memories: t.memories || {}, moments: mo, kidIds: t.kidIds.filter(function (id) { return keep[id]; }) };
+                 memory: mem ? t.memory || "" : "", memories: mem ? t.memories || {} : {}, moments: mem ? mo : {}, kidIds: t.kidIds.filter(function (id) { return keep[id]; }) };
       });
     var vs = [];
     ps.forEach(function (p) {
@@ -46,18 +49,21 @@
       });
     });
     vs.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
-    return { family: o.family || "", label: o.label || "",
-             people: ps.map(function (p) { return { id: p.id, name: p.name || "", nickname: p.nickname || "", color: p.color || "", role: p.role || "" }; })
+    if (o.passport === false) vs = [];
+    return { family: o.family || "", label: o.label || "", kind: o.friend ? "friend" : "follow",
+             people: ps.map(function (p) { return { id: p.id, name: o.friend ? firstName(p.name) : p.name || "", nickname: o.friend ? "" : p.nickname || "", color: p.color || "", role: p.role || "" }; })
                .sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; }),
              trips: ts, visits: vs.slice(0, MAX_VISITS) };
   }
 
+  /** "Ana" from "Ana Maria Rivera": friends see first names only. */
+  function firstName(n) { return str(n, 40).split(/\s+/)[0] || ""; }
   /** Make whatever came back from the server safe to draw. Returns null for "no such link". */
   function clean(f) {
     if (!f || typeof f !== "object") return null;
     if (f.paused) return { paused: true, family: str(f.family, 60) };
     var people = (Array.isArray(f.people) ? f.people : []).filter(function (p) { return p && typeof p.id === "string"; }).slice(0, 12)
-      .map(function (p) { return { id: p.id, name: str(p.name, 40), nickname: str(p.nickname, 20), color: /^#[0-9a-fA-F]{3,8}$/.test(p.color || "") ? p.color : "", role: str(p.role, 20) }; });
+      .map(function (p) { return { id: p.id, name: f.kind === "friend" ? firstName(p.name) : str(p.name, 40), nickname: f.kind === "friend" ? "" : str(p.nickname, 20), color: /^#[0-9a-fA-F]{3,8}$/.test(p.color || "") ? p.color : "", role: str(p.role, 20) }; });
     var ids = {}; people.forEach(function (p) { ids[p.id] = 1; });
     var trips = (Array.isArray(f.trips) ? f.trips : []).filter(function (t) { return t && typeof t === "object"; }).slice(0, MAX_TRIPS).map(function (t) {
       var mem = {}, mo = {};
@@ -68,7 +74,7 @@
     }).filter(function (t) { return t.kidIds.length; });
     var visits = (Array.isArray(f.visits) ? f.visits : []).filter(function (v) { return v && ids[v.person] && /^(state|place|park)$/.test(v.kind) && day(v.at) && /^[A-Za-z0-9-]{2,40}$/.test(v.id || ""); })
       .slice(0, MAX_VISITS).map(function (v) { return { person: v.person, kind: v.kind, id: v.id, at: day(v.at), jr: !!v.jr }; });
-    return { family: str(f.family, 60), label: str(f.label, 40), people: people, trips: trips, visits: visits };
+    return { family: str(f.family, 60), label: str(f.label, 40), kind: f.kind === "friend" ? "friend" : "follow", people: people, trips: trips, visits: visits };
   }
 
   /** The updates to show, newest first: one card per trip, and one per person per day for new stamps. Stamps from the
@@ -108,6 +114,6 @@
   }
   function linkURL(base, token) { return String(base || "").replace(/#.*$/, "") + "#/follow/" + token; }
 
-  return { validToken: validToken, shareable: shareable, defaultShare: defaultShare, labelFor: labelFor, fromLocal: fromLocal, clean: clean,
+  return { firstName: firstName, validToken: validToken, shareable: shareable, defaultShare: defaultShare, labelFor: labelFor, fromLocal: fromLocal, clean: clean,
            updates: updates, names: names, linkURL: linkURL, MAX_TRIPS: MAX_TRIPS, MAX_VISITS: MAX_VISITS };
 });

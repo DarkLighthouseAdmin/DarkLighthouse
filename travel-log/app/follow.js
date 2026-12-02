@@ -52,7 +52,8 @@
     var who = C().names(feed, feed.people.map(function (p) { return p.id; }));
     return '<div class="fhello"><span class="dots">' + feed.people.map(dotFor).join("") + '</span><div>' +
       '<h1>' + (feed.label ? "Hi " + esc(feed.label) + "!" : "Hello!") + '</h1>' +
-      '<p class="lede small">Here\'s what ' + esc(who || "the family") + (feed.people.length === 1 ? " has" : " have") + ' been up to: new stamps, trips and trip memories' + (feed.family ? ' from ' + esc(feed.family) : "") + '.</p></div></div>';
+      (feed.kind === "friend" ? '<p class="lede small">Trips ' + esc(who || "the family") + ' shared with you' + (feed.family ? ' from ' + esc(feed.family) : "") + '.</p></div></div>' :
+      '<p class="lede small">Here\'s what ' + esc(who || "the family") + (feed.people.length === 1 ? " has" : " have") + ' been up to: new stamps, trips and trip memories' + (feed.family ? ' from ' + esc(feed.family) : "") + '.</p></div></div>');
   }
 
   // ---------- #/follow/<token>: the page Grandma opens ----------
@@ -62,9 +63,13 @@
     if (!C().validToken(token)) { main.innerHTML = '<div class="panel"><h1>This link doesn\'t look right</h1><p class="muted">Check that the whole link was copied, or ask the family to send it again.</p></div>'; return; }
     var saved = null; try { saved = JSON.parse(localStorage.getItem(cacheKey(token)) || "null"); } catch (e) {}
     function draw(feed, note) {
-      main.innerHTML = hello(feed) + (note ? '<p class="small muted fnoteline">' + esc(note) + '</p>' : "") + updatesHTML(feed) +
+      var F = window.FS_FRIENDS, kept = F && F.isSaved(token);
+      main.innerHTML = hello(feed) + (note ? '<p class="small muted fnoteline">' + esc(note) + '</p>' : "") +
+        (F ? '<div class="actions frsave"><button type="button" class="btn ' + (kept ? "btn-ghost" : "btn-beacon") + '" id="frsave"' + (kept ? " disabled" : "") + '>' + (kept ? "✓ Saved in Friends' trips" : "⭐ Save to Friends' trips") + '</button><a class="btn btn-ghost" href="#/friends">🤝 Friends\' trips</a></div>' : "") +
+        updatesHTML(feed) +
         '<p class="small muted ffoot">This page is read-only and private to whoever has the link. Photos stay with the family. <a href="#/follow/' + esc(token) + '" id="frefresh">Check for new updates</a></p>';
       var r = document.getElementById("frefresh"); if (r) r.onclick = function (e) { e.preventDefault(); load(); };
+      var sv = document.getElementById("frsave"); if (sv) sv.onclick = function () { if (F.save(token, feed)) { A().toast("Saved in Friends' trips"); draw(feed, note); } };
     }
     function load() {
       if (!saved) main.innerHTML = '<div class="panel"><p class="muted">Loading the newest updates…</p></div>';
@@ -176,5 +181,5 @@
   }
 
   function view(token) { if (token) return viewPublic(token); links = null; linksErr = ""; return viewManage(); }
-  window.FS_FOLLOW = { view: view, updatesHTML: updatesHTML };
+  window.FS_FOLLOW = { view: view, updatesHTML: updatesHTML, helloHTML: hello };
 })();
