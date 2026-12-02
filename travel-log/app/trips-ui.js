@@ -201,7 +201,10 @@
     // v99: a whole UK nation, US state or country comes first when its name is typed ("Scotland", "Wales", "Florida", "Japan")
     var whole = !tail && head.length >= 3 ? wholePlaces(d, head) : [];
     M.ALL_PARKS.forEach(function (p) { var n = p.full.toLowerCase(); if (n.indexOf(head) === 0 || (head.length > 3 && n.indexOf(head) > 0)) out.push(parkPoint(d, p)); });
-    out = parkSpots(d, head).concat(out).slice(0, 3);
+    // v125: a park whose own name starts with what was typed beats a famous spot that only matched by a nickname
+    // ("Grand Canyon" -> Grand Canyon NP before Lower Falls / "grand canyon of the yellowstone"; "Zion" -> Zion NP before The Narrows)
+    var spots = parkSpots(d, head), starts = function (o) { return (TW ? TW.fold(o.name) : String(o.name).toLowerCase()).indexOf(head) === 0; }, nots = function (o) { return !starts(o); };
+    out = spots.filter(starts).concat(out.filter(starts), spots.filter(nots), out.filter(nots)).slice(0, 3);
     var al = ALIASES.filter(function (a) { return a.k.some(function (k) { return k.indexOf(head) === 0 && (head.length >= 3 || k === head); }); });
     al.forEach(function (a) { out.push(cityPoint(d, a)); });
     var nParks = out.length, cities = [];

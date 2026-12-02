@@ -8,7 +8,7 @@ html[data-theme="dark"] h3 { color:var(--navy-ink); }
 html[data-theme="dark"] .panel { box-shadow:0 2px 10px rgba(0,0,0,0.09); }
 html[data-theme="dark"] .btn-ghost { background:#121a21; color:var(--sage-ink); }
 html[data-theme="dark"] .btn-danger { background:#121a21; }
-html[data-theme="dark"] input[type=text], html[data-theme="dark"] input[type=number], html[data-theme="dark"] input[type=date], html[data-theme="dark"] input[type=search], html[data-theme="dark"] select, html[data-theme="dark"] textarea { border:1px solid rgba(230,236,242,0.25); background:#121a21; }
+html[data-theme="dark"] input[type=text], html[data-theme="dark"] input[type=number], html[data-theme="dark"] input[type=date], html[data-theme="dark"] input[type=search], html[data-theme="dark"] input:not([type]), html[data-theme="dark"] input[type=password], html[data-theme="dark"] input[type=email], html[data-theme="dark"] input[type=tel], html[data-theme="dark"] input[type=url], html[data-theme="dark"] input[type=time], html[data-theme="dark"] input[type=month], html[data-theme="dark"] select, html[data-theme="dark"] textarea { border:1px solid rgba(230,236,242,0.25); background:#121a21; }
 html[data-theme="dark"] .kidcard { box-shadow:0 2px 10px rgba(0,0,0,0.09); }
 html[data-theme="dark"] .kidcard.add { color:var(--sage-ink); }
 html[data-theme="dark"] .swatch { border:3px solid #2b3e50; }
@@ -311,3 +311,10 @@ html[data-theme="dark"] :is(.familycard, .synctop) .btn-beacon.synccta.synccta.s
 /* map names: light letters with a dark halo on the night-blue land */
 html[data-theme="dark"] .pz-labels text { fill:#f2f5f7; stroke:rgba(12,24,35,.92); }
 html[data-theme="dark"] .avpick[aria-pressed=true] { border-color:#f2f5f7; }
+/* v125: the passport cover is dark leather, so its words stay light even though the pages are paper */
+html[data-theme="dark"] .ppage.cover { color:#f5e7b8; --ink:#f5e7b8; --muted:#e9dcb0; }
+html[data-theme="dark"] .ppage.cover h2 { color:#fff8dc; }
+html[data-theme="dark"] .ppage.cover :is(.ptype, .pcount, .pfly, .pswipe) { color:#f5e7b8; }
+/* v125: follow-along stamp chips and pressed "Been here" pills were light-on-light */
+html[data-theme="dark"] .fstamps li { background:#22303d; color:var(--ink); }
+html[data-theme="dark"] .pill[aria-pressed=true]:not(.jr) { color:#1f2a33; }

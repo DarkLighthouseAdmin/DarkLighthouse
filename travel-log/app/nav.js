@@ -133,12 +133,13 @@
   }
   function youreOn() {
     var el = document.getElementById("youreon"), tb = document.querySelector(".topbar");
-    if (!kids().length || !tb) { if (el) el.hidden = true; return; }
+    var has = !!(kids().length && tb); try { localStorage.setItem("fs-hasfam", has ? "1" : "0"); } catch (e) {} document.documentElement.classList.toggle("fs-hasfam", has);
+    if (!has) { if (el) { el.hidden = true; el.classList.remove("on"); } return; }
     if (!el) { el = document.createElement("div"); el.id = "youreon"; el.className = "youreon"; el.setAttribute("role", "status"); tb.parentNode.insertBefore(el, tb.nextSibling); }
     var fc = document.querySelector("#famchip .fcname"), log = fc && fc.textContent || (syncOn() ? "Family log" : "This phone's log");
     var h = parts(location.hash), p = (h[0] === "p" || h[0] === "kid") && A().kidById(h[1]);
     var html = '<span class="small">You\'re on <b>' + esc(log) + '</b>' + (p ? ' · <b>' + esc(name(p)) + (p.id === me() ? " (you)" : "") + '</b>' : "") + '</span>' + (fc ? ' <button type="button" class="linkbtn small" data-open-fam>Switch</button>' : "");
-    if (el.innerHTML !== html) el.innerHTML = html; el.hidden = false;
+    if (el.innerHTML !== html) el.innerHTML = html; el.hidden = false; el.classList.add("on");
   }
 
   // ---- + Stamp ----
