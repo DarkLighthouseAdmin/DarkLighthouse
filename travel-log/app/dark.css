@@ -228,6 +228,9 @@ html[data-theme="dark"] .kidchip { border:2px solid var(--line, #2f4357); }
 html[data-theme="dark"] .pinpad button { border:1px solid var(--line, #2f4357); }
 html[data-theme="dark"] .exps .expitem { border-bottom:1px dashed rgba(230,236,242,0.15); }
 html[data-theme="dark"] .quickrow .qbtn { background:#121a21; }
+html[data-theme="dark"] .homesearch { box-shadow:0 1px 2px rgba(0,0,0,0.09); }
+html[data-theme="dark"] .fsnav { box-shadow:0 -1px 0 rgba(255,255,255,.06), 0 -6px 18px rgba(0,0,0,0.288); }
+html[data-theme="dark"] .youreon { background:#2a2214; }
 /* sync.css */
 html[data-theme="dark"] .syncpill { background:rgba(19,27,39,0.12); }
 html[data-theme="dark"] .syncstate .syncpill { background:#17241a; color:var(--sage-ink) !important; }
@@ -318,3 +321,4 @@ html[data-theme="dark"] .ppage.cover :is(.ptype, .pcount, .pfly, .pswipe) { colo
 /* v125: follow-along stamp chips and pressed "Been here" pills were light-on-light */
 html[data-theme="dark"] .fstamps li { background:#22303d; color:var(--ink); }
 html[data-theme="dark"] .pill[aria-pressed=true]:not(.jr) { color:#1f2a33; }
+html[data-theme="dark"] .youreon { background:#131c25; }

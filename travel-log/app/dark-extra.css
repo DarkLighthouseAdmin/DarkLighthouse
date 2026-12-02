@@ -31,3 +31,4 @@ html[data-theme="dark"] .ppage.cover :is(.ptype, .pcount, .pfly, .pswipe) { colo
 /* v125: follow-along stamp chips and pressed "Been here" pills were light-on-light */
 html[data-theme="dark"] .fstamps li { background:#22303d; color:var(--ink); }
 html[data-theme="dark"] .pill[aria-pressed=true]:not(.jr) { color:#1f2a33; }
+html[data-theme="dark"] .youreon { background:#131c25; }

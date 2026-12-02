@@ -1257,3 +1257,31 @@ body.kidlock main a.btn[href*="/edit"], body.kidlock main [data-fs-stamp], body.
 label > input[type=checkbox] { min-width:22px; min-height:22px; }
 /* v123: the top Search button grew to 44px, so narrow phones tighten the top bar's gaps to keep everything on screen */
 @media (max-width:400px) { body.fsnew .topbar .wrap { gap:.25rem; } body.fsnew .navback { margin-right:0; } }
+/* v126 fresh look: warmer paper, softer cards, a little motion. Style direction only (not the final brand):
+   colors and radii are variables here so the final designs can swap them in one place. */
+:root { --cream:#f6f0e4; --card:#fffcf6; --line:rgba(60,44,28,.13); --radius:18px;
+        --shadow:0 1px 2px rgba(60,40,20,.05), 0 6px 18px rgba(60,40,20,.06); --shadow-up:0 2px 4px rgba(60,40,20,.07), 0 10px 26px rgba(60,40,20,.09); }
+body { -webkit-tap-highlight-color:transparent; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+h1 { letter-spacing:-.012em; } h2 { letter-spacing:-.006em; }
+.panel { border-radius:var(--radius); box-shadow:var(--shadow); }
+.btn { border-radius:14px; transition:transform .12s ease, background-color .15s ease, box-shadow .15s ease; }
+.btn:active, .qbtn:active, .pchips a:active, .stampopt:active, .pill:active, .homesearch:active { transform:scale(.97); }
+.btn-beacon { box-shadow:0 2px 0 rgba(150,90,20,.18); }
+.qbtn, .pchips a, .homesearch { transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease; }
+.homesearch { box-shadow:0 1px 2px rgba(60,40,20,.05); }
+input[type=text], input[type=number], input[type=date], input[type=search], input:not([type]), input[type=password], input[type=email], input[type=tel], input[type=url], select, textarea { border-radius:12px; transition:border-color .15s ease, box-shadow .15s ease; }
+input:focus, select:focus, textarea:focus { border-color:var(--sage-deep); box-shadow:0 0 0 3px rgba(63,95,76,.15); }
+.fsnav { box-shadow:0 -1px 0 rgba(255,255,255,.06), 0 -6px 18px rgba(0,0,0,.16); }
+.fsnav a[aria-current=page] { box-shadow:none; }
+.fsnav a .ic { padding:.22rem .85rem; border-radius:999px; transition:background-color .18s ease; }
+.fsnav a[aria-current=page] .ic { background:rgba(232,165,75,.2); }
+.fsnav .nt-stamp .ic { padding:0; background:none !important; }
+.fsnav .nt-stamp { box-shadow:0 0 0 4px var(--navy), 0 6px 16px rgba(0,0,0,.32); transition:transform .12s ease; }
+.fsnav .nt-stamp:active { transform:scale(.95); }
+@media (hover:hover) { a.panel:hover, .qbtn:hover, .pchips a:hover { box-shadow:var(--shadow-up); } }
+/* a soft fade when you move to another page (not on re-draws of the same page) */
+@keyframes fsEnter { from { opacity:.01; transform:translateY(6px); } to { opacity:1; transform:none; } }
+main.fs-enter > * { animation:fsEnter .22s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion:reduce) { main.fs-enter > * { animation:none; } .btn, .qbtn, .pchips a, .homesearch, .fsnav .nt-stamp { transition:none; } }
+@media print { main.fs-enter > * { animation:none !important; } }
+.youreon { background:#efe7d8; }

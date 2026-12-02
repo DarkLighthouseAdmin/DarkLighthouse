@@ -343,7 +343,14 @@
     if (t.hasAttribute("data-tour-again")) { ls("fs-tour", null); ls("fs-tour-step", null); location.hash = "#/"; }
     else { ls("fs-gtip", null); location.hash = "#/highlights"; }
   });
-  window.addEventListener("hashchange", function () { stampDepth(); refresh(); });
+  window.addEventListener("hashchange", function () { stampDepth(); refresh(); enter(); });
+  // v126: a quick fade-in on page changes only (re-draws of the same page don't animate)
+  var enterT = 0, lastPage = location.hash.split("?")[0];
+  function enter() {
+    var m = document.getElementById("main"), h = location.hash.split("?")[0]; if (!m || h === lastPage) return; lastPage = h;
+    m.classList.remove("fs-enter"); void m.offsetWidth; m.classList.add("fs-enter");
+    clearTimeout(enterT); enterT = setTimeout(function () { m.classList.remove("fs-enter"); }, 400);
+  }
   window.addEventListener("popstate", function () { if (depth() >= 0) lastDepth = depth(); });
   var mo = new MutationObserver(function (recs) { if (recs.some(function (r) { return r.target.id === "main" || r.target === document.body && !(r.addedNodes.length === 1 && r.addedNodes[0].id === "fsnav"); })) { drawBars(); decorate(); } });
   function start() {
