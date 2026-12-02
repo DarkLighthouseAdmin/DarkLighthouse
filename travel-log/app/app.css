@@ -1300,3 +1300,9 @@ main.fs-enter > * { animation:fsEnter .22s cubic-bezier(.2,.7,.2,1) both; }
 main > h2:not(.noline)::after { content:""; display:block; width:2.4rem; height:3px; border-radius:2px; background:var(--beacon); opacity:.75; margin-top:.35rem; }
 @media print { main > h2::after { display:none; } }
 .tstat.tword b { font-size:1.02rem; overflow-wrap:normal; word-break:normal; hyphens:auto; }
+/* v129: trip cards open on tap anywhere */
+article.trip:has(.tactions) { cursor:pointer; transition:box-shadow .15s ease, transform .12s ease; }
+article.trip:has(.tactions):active { transform:scale(.99); }
+@media (hover:hover) { article.trip:has(.tactions):hover { box-shadow:var(--shadow-up); } }
+@media (prefers-reduced-motion:reduce) { article.trip:has(.tactions) { transition:none; } article.trip:has(.tactions):active { transform:none; } }
+.trip { border-radius:var(--radius); box-shadow:var(--shadow); }

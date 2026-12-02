@@ -344,6 +344,13 @@
     else { ls("fs-gtip", null); location.hash = "#/highlights"; }
   });
   window.addEventListener("hashchange", function () { stampDepth(); refresh(); enter(); });
+  // v129: the whole trip card opens the trip (not only the small "Open trip" link); links and buttons inside still work
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest && e.target.closest("article.trip"); if (!card || e.defaultPrevented || e.button) return;
+    if (e.target.closest("a, button, input, select, textarea, label, summary, details, [contenteditable], [data-photo-open]")) return;
+    var sel = window.getSelection && String(window.getSelection()); if (sel) return;
+    var go = card.querySelector(".tactions a:not(.edit)"); if (go && go.getAttribute("href")) location.hash = go.getAttribute("href").replace(/^#/, "");
+  });
   // v126: a quick fade-in on page changes only (re-draws of the same page don't animate)
   var enterT = 0, lastPage = location.hash.split("?")[0];
   function enter() {
