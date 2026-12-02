@@ -36,6 +36,8 @@
     document.title = "Friends' trips · Famstamp";
     var trips = app.state.trips.filter(function (t) { return !t.planned; }).slice().sort(function (a, b) { return String(b.date || "") < String(a.date || "") ? -1 : 1; });
     if (!st.pick) st.pick = [];
+    var q = (location.hash.split("?")[1] || "").match(/(?:^|&)trip=([A-Za-z0-9_-]{1,60})/);   // from a trip page: that trip comes ticked
+    if (q && st.pick.indexOf(q[1]) < 0 && st.fromTrip !== q[1]) { st.pick.push(q[1]); st.fromTrip = q[1]; st.made = null; }
     st.pick = st.pick.filter(function (id) { return trips.some(function (t) { return t.id === id; }); });
     var people = app.state.kids, who = {}; trips.forEach(function (t) { if (st.pick.indexOf(t.id) >= 0) (t.kidIds || []).forEach(function (id) { who[id] = 1; }); });
     var preview = st.pick.length ? C().fromLocal(people, app.state.trips, Object.keys(who), { family: c && c.familyName, label: st.label, tripIds: st.pick, memories: st.memories, passport: st.passport, friend: true }) : null;
@@ -104,7 +106,7 @@
       st.busy = true;
       s.call("my_follow_links", { p_family: c.familyId }).then(function (rows) { st.links = (rows || []).filter(function (l) { return !l.revoked_at; }); })
         .catch(function (e) { st.links = []; if (notReady(e)) st.err = NOT_READY; })
-        .then(function () { st.busy = false; if (/^#\/friends\/?$/.test(location.hash)) view(); });
+        .then(function () { st.busy = false; if (/^#\/friends\/?(\?|$)/.test(location.hash)) view(); });
     }
   }
   function copy(text) {

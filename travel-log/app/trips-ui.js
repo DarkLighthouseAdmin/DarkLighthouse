@@ -1263,7 +1263,7 @@
       (hiddenAdult ? '<p class="small muted adultnote">The grown-ups\' picks (pub, pint, coffee) are hidden on kids\' pages. <button type="button" class="linkbtn sm" data-adultkid="1">Show them here too</button></p>' : "") +
       (grownTrip && !T.isAdult(k) && S().meta.adultInKid && (t.favs || []).some(function (f) { return T.FAV[f.cat].adult; }) ? '<p class="small muted adultnote"><button type="button" class="linkbtn sm" data-adultkid="0">Hide grown-up picks on kids\' pages</button></p>' : "") +
       (window.FS_HL ? window.FS_HL.tripLine(t) : "") + (window.FS_TRIPX || []).map(function (x) { try { return x.html(k, t) || ""; } catch (e) { return ""; } }).join("") + momentsBlock(t) + (window.FS_SPOTS ? window.FS_SPOTS.tripHTML(k, t) : "") + storyBlock(t) +
-      '<div class="actions noprint"><a class="btn btn-primary" href="#/p/' + esc(k.id) + '/trips/edit/' + esc(t.id) + '">Edit trip</a><a class="btn btn-ghost" href="#/p/' + esc(k.id) + '/passport">🛂 Passport</a></div>' + syncExtra(t) + '</article>';
+      '<div class="actions noprint"><a class="btn btn-primary" href="#/p/' + esc(k.id) + '/trips/edit/' + esc(t.id) + '">Edit trip</a><a class="btn btn-ghost" href="#/p/' + esc(k.id) + '/passport">🛂 Passport</a>' + (window.FS_FRIENDS && !t.planned ? '<a class="btn btn-ghost" href="#/friends?trip=' + esc(t.id) + '">🔗 Share with friends</a>' : "") + '</div>' + syncExtra(t) + '</article>';
     A_.main.innerHTML = A_.shell(k, "trips", html);
     A_.fillPhotos();
     bindUnits(A_.main, function () { detail(k, tid); });
@@ -1283,7 +1283,7 @@
     var storyRender = bindStory(k, t);
     bindWeather(k, t, function () { if (storyRender && !(t.story && t.story.edited)) storyRender(); });
   }
-  function tstat(ic, v, label) { return '<div class="tstat"><span aria-hidden="true">' + ic + '</span><b>' + esc(String(v)) + '</b><small>' + esc(label) + '</small></div>'; }
+  function tstat(ic, v, label) { var w = /[A-Za-z]{6,}/.test(String(v)); return '<div class="tstat' + (w ? " tword" : "") + '"><span aria-hidden="true">' + ic + '</span><b>' + esc(String(v)) + '</b><small>' + esc(label) + '</small></div>'; }
   function seenBlock(t, s) {
     var chips = [];
     s.cities.forEach(function (c) { chips.push(["🏙️", c]); });

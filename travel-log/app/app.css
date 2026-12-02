@@ -1296,3 +1296,7 @@ main.fs-enter > * { animation:fsEnter .22s cubic-bezier(.2,.7,.2,1) both; }
 .frtrip { display:flex; align-items:center; gap:.6rem; min-height:44px; padding:.2rem 0; }
 .fform .chk { display:flex; align-items:center; gap:.5rem; min-height:44px; }
 .frsave { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0; }
+/* v128: a short gold rule under page section titles (paper pages keep their own look) */
+main > h2:not(.noline)::after { content:""; display:block; width:2.4rem; height:3px; border-radius:2px; background:var(--beacon); opacity:.75; margin-top:.35rem; }
+@media print { main > h2::after { display:none; } }
+.tstat.tword b { font-size:1.02rem; overflow-wrap:normal; word-break:normal; hyphens:auto; }

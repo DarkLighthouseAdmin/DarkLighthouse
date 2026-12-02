@@ -7,7 +7,7 @@
   // Swap in the Amazon link once the paperback is live. Until then the link shows a "coming soon" note.
   var BOOK_URL = null;
   // Shown at the bottom of Settings (Back up page). Keep in step with CACHE in sw.js ("mltl-v66" -> "v66").
-  var VERSION = "v127";
+  var VERSION = "v128";
 
   // ---------- storage ----------
   // Each family log on this phone is its own database; "mltl" is the original one (see the logs list in sync-core.js).
@@ -196,7 +196,7 @@
     document.body.classList.remove("kidview"); document.body.classList.remove("bookpdf");
     document.body.classList.remove("followview");
     if (h[0] === "follow" && window.FS_FOLLOW) return window.FS_FOLLOW.view(h[1] || "");
-    if (h[0] === "friends" && window.FS_FRIENDS) return window.FS_FRIENDS.view();
+    if (h[0].split("?")[0] === "friends" && window.FS_FRIENDS) return window.FS_FRIENDS.view();
     if (h[0] === "where" && window.FS_WHERE) return window.FS_WHERE.view(h[1] || "");
     if (h[0] === "highlights" && window.FS_HL) { window.FS_HL.view(); main.insertAdjacentHTML("beforeend", homeTabs("highlights")); return; }
     // v63: feature pages (recap, rewards & certificates, road-trip games, kid journal) register here: f(h) -> true if it drew the page

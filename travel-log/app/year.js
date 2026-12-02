@@ -109,6 +109,11 @@
 
   /** Draws the 1080x1350 card (a good size for phone sharing) and resolves with the canvas. */
   function people1(sum) { var w = {}; (sum.firsts || []).forEach(function (f) { w[f.who] = 1; }); return Object.keys(w).length === 1; }
+  /** v128: "First flight ×4, First new state ×3" instead of the same first repeated once per person */
+  function firstsList(list) {
+    var n = {}, order = []; list.forEach(function (f) { var t = f.title || ""; if (!t) return; if (!n[t]) { n[t] = 0; order.push(t); } n[t]++; });
+    return order.map(function (t) { return n[t] > 1 ? t + " ×" + n[t] : t; }).join(", ");
+  }
   /** "Firsts: ✈️ first flight · 🏞️ first national park", cut to fit */
   function firstsLine(c, sum, one, max) {
     var f = sum.firsts || []; if (!f.length) return "";
@@ -195,7 +200,7 @@
         var ex = extraLine(sum);
         box.insertAdjacentHTML("afterend", '<ul class="yr-facts">' + (sum.miles ? '<li><b>' + commas(distNum(sum.miles)) + '</b> ' + unitWord() + ' traveled</li>' : "") +
           (ex ? ex.split(" · ").map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") : "") +
-          (sum.firsts && sum.firsts.length ? '<li>⭐ ' + esc(sum.firsts.map(function (f) { return f.title; }).join(", ")) + '</li>' : "") +
+          (sum.firsts && sum.firsts.length ? '<li>⭐ ' + esc(firstsList(sum.firsts)) + '</li>' : "") +
           (sum.journal && sum.journal.quotes.length ? sum.journal.quotes.map(function (q) { return '<li>😂 “' + esc(q.text) + '”' + (q.said ? ' (' + esc(q.said) + ')' : "") + '</li>'; }).join("") : "") +
           (sum.journal && sum.journal.bests.length ? '<li>🌟 ' + esc(sum.journal.bests[sum.journal.bests.length - 1].text) + '</li>' : "") + '</ul>');
         var fname = "famstamp-" + year + "-in-stamps.png", sh = document.getElementById("yr-share"), dl = document.getElementById("yr-dl");
