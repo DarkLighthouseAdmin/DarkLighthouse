@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanks — this is a mockup — Merry Mail Design Co</title>
+  <meta name="description" content="A checkout confirmation mockup for Merry Mail Design Co. No payment was taken.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="images/logo_mark.png">
+</head>
+<body class="page-thanks">
+
+  <div class="mock-banner">Design mockup <span>·</span> not a live store <span class="extra"><span>·</span> nothing has been signed up or purchased</span></div>
+  <div class="ticket-bar">Instant download <i>·</i> Print tonight <i>·</i> Designed with love</div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo_mark.png" alt="">
+        <span class="brand-text">
+          <strong>Merry Mail Design Co</strong>
+          <em>merrymaildesignco.com</em>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html#christmas">Christmas</a>
+        <a href="index.html#kitchen">Kitchen</a>
+        <a href="index.html#nursery">Nursery</a>
+        <a href="index.html#bundles">Bundles</a>
+      </nav>
+      <a class="cart-link" href="cart.html">Cart</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="visually-hidden">Menu</span>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="thanks-wrap">
+    <div class="thanks-card stamp-frame">
+      <p class="section-kicker">Order confirmation</p>
+      <h1>Thanks — this is a mockup</h1>
+      <p>Nothing was charged, and no email was sent. In a live store, Payhip would take payment and deliver the files right away. Here you can peek at the sample “your prints are ready” email a buyer would receive.</p>
+      <div class="thanks-actions">
+        <a class="btn btn-primary" id="thanks-email-link" href="email-download.html">See the sample delivery email</a>
+        <a class="btn btn-ghost" href="index.html">Back to the shop</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="images/logo_mark.png" alt="">
+          <span class="brand-text">
+            <strong>Merry Mail Design Co</strong>
+            <em>Designed with love · Printed at home</em>
+          </span>
+        </a>
+        <p style="margin:1rem 0 0;max-width:22rem;color:#E8DCC8;">Printable vintage postage-stamp and ticket wall art. Download instantly and frame tonight.</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="index.html#christmas">Christmas</a></li>
+          <li><a href="index.html#kitchen">Kitchen</a></li>
+          <li><a href="index.html#nursery">Nursery</a></li>
+          <li><a href="index.html#bundles">Bundles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="help.html#print">How to print</a></li>
+          <li><a href="help.html#delivery">Delivery &amp; downloads</a></li>
+          <li><a href="help.html#refunds">Refund policy</a></li>
+          <li><a href="help.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>This mockup</h3>
+        <ul>
+          <li>Payhip on merrymaildesignco.com</li>
+          <li>Prices are regular shop prices</li>
+          <li>No account or domain has been created</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Merry Mail Design Co · Rachel Hill</span>
+      <span>Design mockup only</span>
+    </div>
+  </footer>
+  <script src="js/catalog.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id");
+      var link = document.getElementById("thanks-email-link");
+      if (link && id) link.href = "email-download.html?id=" + encodeURIComponent(id);
+    })();
+  </script>
+  <script src="js/site.js"></script>
+</body>
+</html>
