@@ -15,7 +15,7 @@
     var h = parts(hash), a = h[0] || "";
     if (a === "") return "home";
     if ((a === "p" || a === "kid" || a === "family") && h[1] && (h[2] === "passport" || a === "family" && h[1] === "passport")) return "home";   // v121: the passport opens from Home, so Home lights up
-    if (a === "map" || a === "family" && (!h[1] || h[1] === "signs") || a === "together" || a === "near") return "map";
+    if (a === "map" || a === "family" && (!h[1] || h[1] === "signs") || a === "together" || a === "near" || a === "parks-log") return "map";
     if ((a === "p" || a === "kid") && h[1]) { var t = h[2] || "us"; if (MAPSUB[t] || t === "signs" || t === "print") return "map"; if (t === "trips" || t === "trip") return "trips"; return "more"; }
     if (a === "trips" || a === "fieldtrips" || a === "journal" || a === "import" || a === "where" || a === "games") return "trips";
     if (a === "stamp") return "stamp";
@@ -49,7 +49,7 @@
   /** The More page's groups: [title, [[label, href, emoji]]]. who = the person the Earn links are for. */
   function moreGroups(o) {
     var w = o.who ? "#/p/" + o.who : "", g = [];
-    g.push(["Our family", [["Everyone in the family", "#/family/people", "👨‍👩‍👧"], ["Add someone", "#/add", "＋"], ["Family map", "#/family", "🗺️"], ["Trips together", "#/together/top", "🤝"], ["Family passport", "#/family/passport", "🛂"], ["Family wish list", "#/family/wishes", "⭐"]].concat(o.sync ? [["Family feed", "#/feed", "📰"]] : [])]);
+    g.push(["Our family", [["Everyone in the family", "#/family/people", "👨‍👩‍👧"], ["Add someone", "#/add", "＋"], ["Family map", "#/family", "🗺️"], ["Trips together", "#/together/top", "🤝"], ["Family passport", "#/family/passport", "🛂"], ["Family wish list", "#/family/wishes", "⭐"], ["National Parks Log", "#/parks-log", "🌲"]].concat(o.sync ? [["Family feed", "#/feed", "📰"]] : [])]);
     if (w) g.push(["Earn", [["Badges", w + "/stats", "🏅"], ["Quests", w + "/quests", "🧭"], ["Rewards and certificates", w + "/rewards", "🎖️"], ["Firsts", w + "/firsts", "✨"], ["Passport stamps", w + "/passport", "🛂"], ["State signs", w + "/signs", "🪧"]]]);
     g.push(["Play & make", [["Road-trip games", "#/games", "🎲"], ["Drawn stamps (open a stamp, then Draw)", w ? w + "/passport" : "#/family/passport", "🎨"], ["Postcards", "#/postcards", "💌"], ["Stamp stations", "#/stations", "📮"], ["Cousin Cup", "#/cup", "🏆"], ["What's near me", "#/near", "📍"]]]);
     g.push(["Share & keep", [["Our year in stamps", "#/year", "🎉"], ["Weekly recap", "#/recap", "📬"], ["Print a map", w ? w + "/print" : "#/family", "🖨️"], ["Make a book", w ? w + "/book" : "#/family", "📕"], ["Share trips with friends", "#/friends", "🤝"], ["Grandparent follow-along link", "#/follow", "🔗"], ["Time capsules", "#/capsules", "⏳"], ["Field-trip log (homeschool)", "#/fieldtrips", "🎒"], ["Invite a family", "#/invite", "💌"]]]);
@@ -152,6 +152,7 @@
       c("#/plan", "✈️", "Plan a trip", "Somewhere you're going. No stamps until you go") +
       (w ? c("#/p/" + esc(w.id) + "/us?list=1", "✅", "Quick-add places", "Check off states, countries and parks " + esc(name(w)) + " has been to") : "") +
       c("#/import", "📷", "From photos", "Make trips from the dates and places in your photos") +
+      c("#/parks-log", "🌲", "National Parks Log", "GPS check-in, family visit photos, past trips &amp; badges") +
       c("#/near", "📍", "Near me", "Parks and places to stamp close by") +
       (trip && tw ? c("#/p/" + esc(tw) + "/trips/edit/" + esc(trip.id), "🛑", "Stamp a stop", "Add where you are to " + esc(trip.place || "this trip"), ' data-fs-stop') : "") +
       '</div>';

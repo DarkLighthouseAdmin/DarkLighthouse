@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="../app/icon.svg" type="image/svg+xml" />
+  <title>Famstamp with Parks Log — Preorder (Draft)</title>
+  <meta name="description" content="Draft preorder preview for Famstamp with Parks Log: GPS check-ins, family visit photos, past-trip logging, and original national park badges for $29.99/year (refundable)." />
+  <link rel="stylesheet" href="/travel-log/site.css" />
+  <style>
+    .draft-tag { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#7a4b0b; background:rgba(232,165,75,.25); border:1px solid rgba(232,165,75,.55); padding:.25rem .65rem; border-radius:999px; margin-bottom:.75rem; }
+    .price-card { background:#fffdf8; border:1px solid rgba(31,42,51,.14); border-radius:16px; padding:1.4rem; margin:1.25rem 0; box-shadow:0 4px 20px rgba(22,40,58,.06); }
+    .price-row { display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; margin:.35rem 0 .6rem; }
+    .price-num { font-family:Georgia,serif; font-size:2.2rem; font-weight:700; color:#16283a; }
+    .price-term { color:#5b6b73; font-size:1rem; }
+    .refund-badge { display:inline-block; font-size:.84rem; font-weight:600; color:#2f6f4e; background:rgba(47,143,95,.12); padding:.2rem .6rem; border-radius:999px; }
+    .feat-list { list-style:none; padding:0; margin:1rem 0; display:grid; gap:.55rem; }
+    .feat-list li { padding-left:1.5rem; position:relative; }
+    .feat-list li::before { content:"✓"; position:absolute; left:0; color:#2f8f5f; font-weight:700; }
+    .cta-btn { display:inline-block; background:#16283a; color:#fffdf8; border:none; border-radius:999px; padding:.85rem 1.45rem; font-size:1rem; font-weight:700; cursor:pointer; }
+    .cta-btn:hover { background:#233e57; }
+    .placeholder-box { margin-top:1rem; padding:.9rem 1rem; border-radius:12px; background:rgba(232,165,75,.16); border:1px solid rgba(232,165,75,.5); color:#1f2a33; }
+    .sample-box { background:#f7f3ea; border:1px dashed rgba(63,95,76,.45); border-radius:14px; padding:1rem 1.15rem; margin:1.25rem 0; }
+    .disclaimer { font-size:.86rem; color:#5b6b73; border-top:1px solid rgba(31,42,51,.12); padding-top:1rem; margin-top:2rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="home" style="color:#e8a54b;font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;font-size:1.1rem">Famstamp</span>
+  </header>
+  <main id="main">
+    <span class="draft-tag">Draft Preorder Preview · Not Live</span>
+    <h1>Famstamp with Parks Log</h1>
+    <p class="lede">Log every US National Park and NPS monument your family visits — with live GPS check-ins on the trail, your own family photo for every stop, a quick picker for past trips, and original state and region badges.</p>
+
+    <section class="price-card" aria-labelledby="plan-title">
+      <h2 id="plan-title" style="margin-top:0">Annual Family Pass (Preorder)</h2>
+      <div class="price-row">
+        <span class="price-num">$29.99</span>
+        <span class="price-term">/ year for the whole family</span>
+        <span class="refund-badge">100% refundable</span>
+      </div>
+      <p>Reserve early access to the Famstamp National Parks Log. Every preorder is <strong>fully refundable</strong> at any time before launch, plus a 30-day no-questions-asked refund window after launch.</p>
+
+      <ul class="feat-list">
+        <li><strong>GPS park check-in</strong> matched against all 64 US National Parks and 54+ NPS monuments &amp; memorials</li>
+        <li><strong>Your family's photo on every visit</strong> — snap at the trailhead or attach from your camera roll</li>
+        <li><strong>Past-trip picker</strong> so you can log every park your family visited years ago with dates and notes</li>
+        <li><strong>Original badges &amp; progress</strong> by park, state, and all 7 NPS regions</li>
+        <li><strong>Offline-first &amp; private</strong> — works without cell signal in the park, with optional Family Sync</li>
+      </ul>
+
+      <button type="button" class="cta-btn" id="preorder-btn">Preorder Famstamp with Parks Log — $29.99/yr</button>
+      <div id="preorder-msg" class="placeholder-box" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="sample-box" aria-label="Example family log">
+      <h3 style="margin-top:0">Example: the Rivera family</h3>
+      <p style="margin-bottom:0">The Rivera family checked in by GPS at <strong>Acadia National Park</strong> in July, attached their summit photo from Cadillac Mountain, and logged 4 past trips from 2022–2025 — unlocking <em>First Trailhead</em>, <em>On the Trail</em>, <em>Trail Photographer</em>, and <em>Five Parks Club</em>.</p>
+    </section>
+
+    <p class="disclaimer" role="note">
+      <strong>Independent app notice:</strong> Famstamp is made by Dark Lighthouse Solutions and is <strong>not affiliated with, endorsed by, or sponsored by the National Park Service (NPS)</strong>.
+      This page is an unindexed draft preview. No real payment processor is connected and no card details are collected here.
+    </p>
+  </main>
+  <script src="preorder.js"></script>
+</body>
+</html>
