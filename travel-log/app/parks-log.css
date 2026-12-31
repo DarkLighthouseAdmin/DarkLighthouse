@@ -1,0 +1,82 @@
+/* Famstamp National Parks Log styles — matches Famstamp cream/navy/sage/beacon palette + dark mode */
+.pl-wrap { padding-bottom: 2rem; }
+.pl-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .75rem 1rem; margin-bottom: 1rem; }
+.pl-hero h1 { margin-top: 1rem; }
+.pl-hero-pill { font-size: .86rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; color: var(--ink); white-space: nowrap; }
+.pl-subtabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.pl-subtabs a { text-decoration: none; font-size: .9rem; font-weight: 600; color: var(--navy); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .42rem .9rem; }
+.pl-subtabs a.on { background: var(--navy); color: #fffdf8; border-color: var(--navy); }
+html[data-theme="dark"] .pl-subtabs a { color: #e8eef6; }
+html[data-theme="dark"] .pl-subtabs a.on { background: var(--beacon); color: #16283a; border-color: var(--beacon); }
+.pl-card { margin-bottom: 1rem; }
+.pl-card-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.pl-card-head h2 { margin: 0; }
+.pl-pill { font-size: .78rem; font-weight: 600; color: var(--sage-deep); background: rgba(111,143,122,.14); padding: .2rem .6rem; border-radius: 999px; }
+.pl-form .field { margin-top: .75rem; }
+.pl-form input[type="file"] { font-size: .9rem; }
+.pl-filter-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+.pl-filter-seg { margin: 0; }
+.pl-filter-row input[type="search"] { flex: 1 1 180px; min-width: 0; }
+.pl-alert { padding: .8rem .95rem; border-radius: 12px; margin: .65rem 0; border: 1px solid var(--line); }
+.pl-alert-ok { background: rgba(47,143,95,.11); border-color: rgba(47,143,95,.32); }
+.pl-alert-info { background: rgba(232,165,75,.14); border-color: rgba(232,165,75,.42); }
+.pl-alert-warn { background: rgba(180,68,47,.11); border-color: rgba(180,68,47,.32); }
+.pl-photo-prev { margin-top: .55rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.pl-photo-prev img { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.btn-sm { padding: .35rem .7rem; font-size: .84rem; }
+
+/* Visits */
+.pl-visits-list { display: grid; gap: .85rem; }
+.pl-visit-card { display: grid; grid-template-columns: 1fr; gap: .75rem; padding: .95rem; }
+@media (min-width: 600px) {
+  .pl-visit-card:has(.pl-visit-photo) { grid-template-columns: 160px 1fr; align-items: start; }
+}
+.pl-visit-photo img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; display: block; border: 1px solid var(--line); }
+.pl-visit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+.pl-visit-top h3 { margin: 0; font-size: 1.05rem; }
+.pl-method { font-size: .76rem; font-weight: 600; padding: .18rem .55rem; border-radius: 999px; white-space: nowrap; }
+.pl-method.is-gps { background: rgba(47,143,95,.14); color: var(--sage-deep); }
+.pl-method.is-manual { background: rgba(232,165,75,.2); color: #7a4b0b; }
+.pl-visit-note { margin-top: .45rem; font-size: .95rem; }
+.pl-visit-actions { margin-top: .65rem; }
+
+/* Badges & Progress */
+.pl-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+@media (min-width: 680px) { .pl-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pl-stat { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; }
+.pl-stat-n { display: block; font-family: var(--serif); font-size: 1.55rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.pl-stat-n small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.pl-stat-l { display: block; font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+.pl-bar { height: 8px; background: rgba(31,42,51,.1); border-radius: 999px; overflow: hidden; margin-top: .45rem; }
+.pl-bar span { display: block; height: 100%; background: var(--sage-deep); border-radius: 999px; transition: width .25s ease; }
+
+.pl-badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; margin-top: .75rem; }
+.pl-badge { text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: .85rem .65rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.pl-badge.is-earned { border-color: rgba(63,95,76,.45); box-shadow: 0 2px 10px rgba(22,40,58,.06); }
+.pl-badge.is-locked { opacity: .72; }
+.pl-badge h3 { font-size: .94rem; margin: .15rem 0 0; }
+.pl-badge p { font-size: .8rem; line-height: 1.35; }
+.pl-badge-prog { margin-top: auto; font-size: .75rem; font-weight: 600; color: var(--sage-deep); padding: .15rem .55rem; border-radius: 999px; background: rgba(111,143,122,.14); }
+.pl-badge.is-locked .pl-badge-prog { color: var(--muted); background: rgba(31,42,51,.07); }
+
+.pl-reg-list { display: grid; gap: .65rem; margin-top: .65rem; }
+.pl-reg-top { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.pl-state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: .5rem; margin-top: .75rem; }
+.pl-state-chip { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem .7rem; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); font-size: .86rem; }
+.pl-state-chip.has-visit { border-color: rgba(47,143,95,.42); background: rgba(47,143,95,.1); }
+.pl-state-chip span { font-weight: 700; color: var(--sage-deep); }
+
+.pl-disclaimer { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--line); line-height: 1.45; }
+.pl-banner { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin: .75rem 0; padding: .8rem 1rem; border-radius: 14px; background: rgba(63,95,76,.1); border: 1px solid rgba(63,95,76,.28); text-decoration: none; color: var(--ink); }
+.pl-banner:hover { background: rgba(63,95,76,.15); }
+
+/* Dark theme adjustments */
+html[data-theme="dark"] .pl-stat,
+html[data-theme="dark"] .pl-badge,
+html[data-theme="dark"] .pl-state-chip { background: rgba(255,255,255,.04); }
+html[data-theme="dark"] .pl-stat-n { color: #e8eef6; }
+html[data-theme="dark"] .pl-method.is-manual { color: #f2be6b; }
+html[data-theme="dark"] .pl-pill,
+html[data-theme="dark"] .pl-method.is-gps,
+html[data-theme="dark"] .pl-badge-prog,
+html[data-theme="dark"] .pl-state-chip span { color: #9bc4aa; }
