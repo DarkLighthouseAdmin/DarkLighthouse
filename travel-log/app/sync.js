@@ -154,8 +154,8 @@
         }
         return page(0);
       },
-      upsert: function (table, rows) {
-        var key = table === "visits" ? "family_id,person_id,kind,place_id" : "family_id,id", jobs = Promise.resolve();
+      upsert: function (table, rows, onConflict) {
+        var key = onConflict || (table === "visits" ? "family_id,person_id,kind,place_id" : table === "national_park_visits" ? "family_id,client_id" : "family_id,id"), jobs = Promise.resolve();
         for (var i = 0; i < rows.length; i += 400) (function (chunk) {
           jobs = jobs.then(function () { return sb.from(table).upsert(chunk, { onConflict: key, defaultToNull: false }).then(chk); });
         })(rows.slice(i, i + 400));
@@ -377,6 +377,10 @@
       if (mergedIn) { mergedIn = 0; return push(); }   // v71 (B4): pages/boards merged from another phone go straight back up
     }).then(function () {
       return trickle(r, S.TRICKLE).then(function (n) { if (n) { changed = true; photosIn += n; } });
+    }).then(function () {
+      // v133: parks log visits sync after the family's other data; a parks problem never pauses the family's sync
+      if (!window.FS_PARKS_SYNC) return;
+      return window.FS_PARKS_SYNC.syncNow().then(function (x) { if (x && x.changed) changed = true; }, function () {});
     }).then(function () {
       idleN = changed || sent ? 0 : idleN + 1;   // v107: nothing new either way -> the background check slows down
       c.lastSync = new Date().toISOString();
@@ -1571,6 +1575,11 @@
     cup: {
       on: function () { return on(); }, cfg: function () { return cfg(); },
       rpc: function (fn, args) { return remote().then(function (r) { return ensureSession(r).then(function () { return r.cupRpc ? r.cupRpc(fn, args) : r.rpc(fn, args); }); }); }
+    },
+    // v133: National Parks Log sync (parks-log-sync.js) uses the same client, as the signed-in member
+    parks: {
+      cfg: function () { return cfg(); },
+      remote: function () { return remote(); }
     },
     _core: S, _confetti: confetti, _cheer: cheer
   };

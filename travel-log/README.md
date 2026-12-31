@@ -30,6 +30,7 @@ Bump `VERSION` in `app/app.js` and `CACHE` in `app/sw.js` for every release, the
 
 - **v68**: Search (`#/search`, Home search bar, 🔎 in the header on wide screens, menu item, `/` key); "What's new" after updates
 - **v69**: Sample family demo (`?demo` / Home "Try a sample family": separate local database, fake names, no sync or telemetry, "Start my own family" wipes it); homeschool field-trip log (`#/fieldtrips`, subjects/hours/learned per trip, printable sheet → PDF); time capsules (`#/capsules`, open on a date or when the kid gets their own login; sealed, not encrypted); kid graduates to own login (`#/graduate/<id>` parent confirms 13+, teen redeems code at `#/grad/<code>` while signed in; history kept, parent keeps family view); invite-a-family referral link + tracking (`#/invite`, no rewards or billing). SQL: `supabase/migrations/20261025020000_graduate_referrals.sql` (additive, not applied).
+- **v133** National Parks Log syncs park visits with the family log for signed-in members (Supabase national_park_visits, soft deletes); photos stay on the device
 - **v131** The same words-turned-around retry in Add a stop and every place search ("Castle Stirling" finds Stirling Castle)
 - **v130** Search tries the words the other way round when nothing matches ("Christkindlmarkt Munich" finds Munich Christkindlmarkt, with a "Showing places for" note)
 - **v129** Tap anywhere on a trip card to open the trip (Edit and other links inside still work); trip cards match the softer card style

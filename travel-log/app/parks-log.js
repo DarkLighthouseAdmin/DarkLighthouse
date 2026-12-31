@@ -29,9 +29,21 @@
   }
 
   // ---------- Local-storage fallback store ----------
+  /** v133: the default log keeps fs-parks-log-v1. Other family logs on this phone, and the sample family, get their own
+      copy, so one family's park visits never show up in, or sync to, another family's log. */
+  function storageKey() {
+    var base = C().STORAGE_KEY;
+    try {
+      if (sessionStorage.getItem("fs-demo") === "1") return base + ":mltl-demo";
+      var db = window.MLTL_APP && window.MLTL_APP.dbName;
+      if (db && db !== "mltl" && /^[\w-]{1,64}$/.test(db)) return base + ":" + db;
+    } catch (e) {}
+    return base;
+  }
+
   function loadVisits() {
     try {
-      var raw = localStorage.getItem(C().STORAGE_KEY);
+      var raw = localStorage.getItem(storageKey());
       if (!raw) return [];
       var parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.visits)) return parsed.visits;
@@ -43,7 +55,7 @@
   function saveVisits(visits) {
     var payload = JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), visits: visits });
     try {
-      localStorage.setItem(C().STORAGE_KEY, payload);
+      localStorage.setItem(storageKey(), payload);
       return true;
     } catch (e) {
       return false;
@@ -62,6 +74,7 @@
       }
       throw new Error("Could not save to device storage. Check that storage is enabled.");
     }
+    if (window.FS_PARKS_SYNC && window.FS_PARKS_SYNC.changed) window.FS_PARKS_SYNC.changed();
     return visit;
   }
 
@@ -72,7 +85,10 @@
     visits.forEach(function (v) {
       if (v.id === id && !v.deletedAt) { v.deletedAt = now; v.updatedAt = now; changed = true; }
     });
-    if (changed) saveVisits(visits);
+    if (changed) {
+      saveVisits(visits);
+      if (window.FS_PARKS_SYNC && window.FS_PARKS_SYNC.changed) window.FS_PARKS_SYNC.changed();
+    }
     return changed;
   }
 
@@ -634,6 +650,8 @@
   window.FS_PARKS_LOG = {
     render: render,
     loadVisits: loadVisits,
+    saveVisits: saveVisits,
+    storageKey: storageKey,
     addVisit: addVisit,
     deleteVisit: deleteVisit
   };
